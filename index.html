@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Frog Bridge Toll</title>
+    <meta name="description" content="Guide five frogs across a tiny river by remembering their lily-pad routes.">
+    <meta property="og:title" content="Frog Bridge Toll">
+    <meta property="og:description" content="A route-memory game for frogs with very particular crossing plans.">
+    <meta name="theme-color" content="#9ab68d">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="./">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐸%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="toll-office">
+      <header class="masthead">
+        <div class="brand-mark" aria-hidden="true"><span>F</span><i></i><b></b></div>
+        <div>
+          <p class="eyebrow">Riverside Crossing Authority · Est. whenever</p>
+          <h1>Frog Bridge <em>Toll</em></h1>
+          <p class="dek">Every frog has a route. Every route has a toll. Please do not rush the amphibians.</p>
+        </div>
+        <div class="permit">
+          <span>SHIFT</span>
+          <strong>07 / PM</strong>
+          <small>BRIDGE 03 · OPEN</small>
+        </div>
+      </header>
+
+      <section class="briefing">
+        <div>
+          <p class="eyebrow">Crossing protocol</p>
+          <h2>Repeat the route. Collect the toll.</h2>
+          <p>Each frog knows exactly which three lily pads it trusts. Read its route from left to right, then click the pads in the same order. A wrong pad startles the frog and costs two seconds.</p>
+        </div>
+        <div class="rule-card"><span>RULE 01</span><strong>NO<br>JUMPING<br>THE QUEUE</strong></div>
+        <div class="legend">
+          <span class="legend-dot"></span>
+          <p><b>Current shift:</b> five crossings required. The river is technically shallow, but the paperwork is not.</p>
+        </div>
+      </section>
+
+      <section class="game-grid" aria-label="Frog bridge toll game">
+        <div class="bridge-panel">
+          <div class="panel-top"><span class="section-label">BRIDGE 03 / NORTH CHANNEL</span><span id="riverState">FLOW: POLITE</span></div>
+          <div class="river-scene" id="riverScene">
+            <div class="bank bank-left"><span>MOSS BANK</span><div class="reed reed-one"></div><div class="reed reed-two"></div></div>
+            <div class="river">
+              <div class="current current-one"></div><div class="current current-two"></div><div class="current current-three"></div>
+              <div class="bridge-rope"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+              <div class="pads" id="pads"></div>
+              <div class="frog" id="frog" aria-label="Current frog waiting to cross">
+                <span class="frog-eye eye-left"></span><span class="frog-eye eye-right"></span><span class="frog-face"></span><span class="frog-foot foot-left"></span><span class="frog-foot foot-right"></span>
+              </div>
+            </div>
+            <div class="bank bank-right"><span>FERN BANK</span><div class="fern"></div><div class="fern fern-two"></div></div>
+            <div class="scene-caption" id="sceneCaption">A frog is reviewing its route.</div>
+          </div>
+          <div class="bridge-footer"><span><kbd>1–9</kbd> choose pad</span><span><kbd>READ</kbd> route left to right</span><span id="bridgeHint">The crossing is open.</span></div>
+        </div>
+
+        <aside class="toll-booth">
+          <div class="booth-sign">AUTHORIZED<br><b>FROG TOLL</b><br>COLLECTOR</div>
+          <div class="booth-inner">
+            <div class="frog-passport">
+              <div class="frog-mini"><span></span><i></i><b></b></div>
+              <div><span class="eyebrow">Current passenger</span><h2 id="frogName">Mildred</h2><p id="frogMood">Prefers a route with no surprises.</p></div>
+            </div>
+            <div class="route-heading"><span>REQUESTED ROUTE</span><small id="stepCounter">STEP 1 / 3</small></div>
+            <div class="route" id="route" aria-label="Requested lily pad route"></div>
+            <div class="route-status" id="routeStatus" aria-live="polite">Awaiting the first pad.</div>
+            <div class="pad-heading"><span>LILY PAD REGISTER</span><small>CLICK IN ORDER</small></div>
+            <div class="pad-register" id="padRegister"></div>
+            <div class="toll-log" id="tollLog" aria-live="polite"><p><b>LOG</b> Shift started. The river has been notified.</p></div>
+            <div class="booth-stats"><div><span>CROSSED</span><strong><b id="crossed">0</b> / 5</strong></div><div><span>TIME</span><strong id="time">50</strong><small>s</small></div><div><span>TOLL</span><strong id="coins">0</strong><small>¢</small></div></div>
+            <div class="progress"><i id="progress"></i></div>
+            <button class="reset" id="reset" type="button">Reset shift</button>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer-note"><span>DEPARTMENT OF SMALL RIVER CROSSINGS</span><span>Safety is a route, not a destination.</span></footer>
+    </main>
+
+    <div class="result-modal" id="resultModal" hidden>
+      <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div class="result-stamp">FROG<br><span>03</span></div>
+        <p class="eyebrow" id="resultKicker">Shift report</p>
+        <h2 id="resultTitle">All passengers crossed.</h2>
+        <p id="resultCopy"></p>
+        <div class="report"><div><span>TOLL COLLECTED</span><strong id="finalCoins">000</strong><small>¢</small></div><div><span>FINAL SCORE</span><strong id="finalScore">0000</strong></div></div>
+        <button class="primary" id="again" type="button">Open the bridge again</button>
+      </div>
+    </div>
+  </body>
+</html>
